@@ -1,4 +1,4 @@
-## duplex heart monitoring system
+# duplex heart monitoring system
 
 the ZeroC2's router and publisher will send heartbeats to the terylene's dealer and subscriber socket every 2 seconds, and the terylene will reply back with its own heartbeat. If there's a downtime for one of the terylene, zeroC2 will notify the botmaster, meanwhile if there's a downtime with the zeroC2, the terylene will attempt to reconnect to it.
 
@@ -30,4 +30,23 @@ Addtionally: If the mother is pronounced dead, the terylene will **abort and kil
 
 ![mother](https://github.com/polymaster3313/Polyaccess/assets/93959737/197b2d09-8b81-40b6-b73d-e5b14df6c5ff)
 
+# Secure Asynchronous Reverse Shell in ZeroC2
+ZeroC2 prioritizes the utmost security in its architecture and employs state-of-the-art, post-quantum encryption techniques to ensure that the shell data transferred between the central control system and the Terylene botnets remains confidential and tamper-proof. This section details the robust mechanisms that make ZeroC2's network traffic impervious to analysis by network security experts.
 
+## Robust Key Exchange Protocol
+
+### Initialization of Secure Communication Channels
+Upon initialization, ZeroC2 generates a unique ChaCha20-Poly1305 key for each Terylene botnet to be used exclusively for reverse shell communication. Notably, the key is randomized for each session and botnet, reinforcing the integrity of the communication channel.
+
+### Encrypted Key Distribution
+Direct transmission of the ChaCha20-Poly1305 key is inherently insecure, as interception could compromise the entire communication. To mitigate this risk, ZeroC2 encapsulates the key using AES-256 encryption. The corresponding AES key is securely embedded within the Terylene botnet payload binary. ZeroC2 and the Terylene botnet share this AES key, enabling the secure exchange and decryption of the actual session key.
+
+![keyexchange (4)](https://github.com/polymaster3313/terylene/assets/93959737/b0708eb4-3292-4d5a-b765-47d70935eb15)
+
+## Asynchronous Reverse Shell Mechanism
+
+### Simultaneous Command Execution
+The asynchronous nature of ZeroC2's reverse shell allows for concurrent execution of multiple commands during a single shell session. This advanced feature empowers operators to manage tasks more efficiently, without being bottlenecked by sequential command processing.
+
+### Real-Time Feedback and Interaction
+To achieve a real-time display of the shell activity, ZeroC2 leverages a dedicated router socket that operates within a Goroutine. This router socket is continuously monitoring for incoming shell responses. As soon as a response arrives, it is promptly rendered onto the shell console, allowing for instant feedback and dynamic interaction with the Terylene botnets.
