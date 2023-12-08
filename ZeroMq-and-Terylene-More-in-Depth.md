@@ -50,3 +50,5 @@ The asynchronous nature of ZeroC2's reverse shell allows for concurrent executio
 
 ### Real-Time Feedback and Interaction
 To achieve a real-time display of the shell activity, ZeroC2 leverages a dedicated router socket that operates within a Goroutine. This router socket is continuously monitoring for incoming shell responses. As soon as a response arrives, it is promptly rendered onto the shell console, allowing for instant feedback and dynamic interaction with the Terylene botnets.
+
+https://github.com/polymaster3313/terylene/assets/93959737/46d1c0b0-00e5-4e7f-9d02-291ad7234ef1
